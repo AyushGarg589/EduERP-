@@ -1,0 +1,380 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load static %}
+
+{% block title %}Student Details | EduERP{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/students/student_detail.css' %}?v=7">
+{% endblock %}
+
+{% block content %}
+
+<div class="student-detail-page">
+
+    <!-- Page Header -->
+    <div class="student-detail-header">
+
+        <div>
+            <a href="{% url 'students:student_list' %}" class="student-back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Students
+            </a>
+
+            <h1>Student Details</h1>
+            <p>View complete information about the student.</p>
+        </div>
+
+        <div class="student-detail-actions">
+
+            <a href="{% url 'students:student_update' student.student_id %}" class="student-edit-button">
+                <i class="fa-solid fa-pen"></i>
+                Edit Student
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Student Overview -->
+    <section class="student-detail-card">
+
+        <div class="student-profile">
+
+            <div class="student-large-avatar">
+                {% if student.profile_photo %}
+                    <img
+                        src="{{ student.profile_photo.url }}"
+                        alt="{{ student.full_name }}"
+                        onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                    >
+                    <span hidden>{{ student.full_name|first|upper }}</span>
+                {% else %}
+                    <span>{{ student.full_name|first|upper }}</span>
+                {% endif %}
+            </div>
+
+            <div class="student-profile-info">
+
+                <h2>{{ student.full_name }}</h2>
+
+                <span class="student-detail-id">
+                    Student ID: {{ student.student_id }}
+                </span>
+
+                {% if student.status %}
+                    <span class="student-status is-active">
+                        Active
+                    </span>
+                {% else %}
+                    <span class="student-status is-inactive">
+                        Inactive
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Personal Information -->
+    <section class="student-detail-card">
+
+        <div class="student-section-header">
+            <div>
+                <h2>Personal Information</h2>
+                <p>Basic information of the student.</p>
+            </div>
+        </div>
+
+        <div class="student-detail-grid">
+
+            <div class="student-detail-field">
+                <span>Full Name</span>
+                <strong>{{ student.full_name }}</strong>
+            </div>
+
+            <div class="student-detail-field">
+                <span>Date of Birth</span>
+                <strong>{{ student.date_of_birth|date:"d M Y" }}</strong>
+            </div>
+
+            <div class="student-detail-field">
+                <span>Gender</span>
+                <strong>{{ student.gender|default:"—" }}</strong>
+            </div>
+
+            <div class="student-detail-field">
+                <span>Blood Group</span>
+                <strong>{{ student.blood_group|default:"—" }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Academic Information -->
+    <section class="student-detail-card">
+
+        <div class="student-section-header">
+            <div>
+                <h2>Academic Information</h2>
+                <p>Current enrollment information.</p>
+            </div>
+        </div>
+
+        {% with enrollment=student.enrollments.first %}
+
+        <div class="student-detail-grid">
+
+            <div class="student-detail-field">
+                <span>Course</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.course.course_name }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+
+            <div class="student-detail-field">
+                <span>Department</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.branch.department_name }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+
+            <div class="student-detail-field">
+                <span>Semester</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.semester }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+
+            <div class="student-detail-field">
+                <span>Section</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.section|default:"—" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+
+            <div class="student-detail-field">
+                <span>Roll Number</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.roll_no|default:"—" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+
+            <div class="student-detail-field">
+                <span>Academic Year</span>
+
+                <strong>
+                    {% if enrollment %}
+                        {{ enrollment.academic_year|default:"—" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+        {% endwith %}
+
+    </section>
+
+
+    <!-- Contact Information -->
+    <section class="student-detail-card">
+
+        <div class="student-section-header">
+            <div>
+                <h2>Contact Information</h2>
+                <p>Student contact details.</p>
+            </div>
+        </div>
+
+        <div class="student-detail-grid">
+
+            {% if student.contact %}
+
+                <div class="student-detail-field">
+                    <span>Email</span>
+                    <strong>{{ student.contact.email|default:"—" }}</strong>
+                </div>
+
+                <div class="student-detail-field">
+                    <span>Phone Number</span>
+                    <strong>{{ student.contact.phone_number|default:"—" }}</strong>
+                </div>
+
+                <div class="student-detail-field">
+                    <span>Alternate Number</span>
+                    <strong>{{ student.contact.alternate|default:"—" }}</strong>
+                </div>
+
+            {% else %}
+
+                <div class="student-detail-empty">
+                    No contact information available.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- Student Documents -->
+    <section class="student-detail-card student-documents-section">
+        <div class="student-section-header">
+            <div>
+                <h2>Student documents</h2>
+                <p>View or download the documents on record. Use Edit Student to add or replace files.</p>
+            </div>
+        </div>
+
+        <div class="student-document-list">
+            {% if documents %}
+                {% if documents.marksheet_10 %}
+                    <div class="student-document-item has-file">
+                        <span class="student-document-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                        <span class="student-document-name">10th marksheet</span>
+                        <a href="{{ documents.marksheet_10.url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View file</a>
+                    </div>
+                {% else %}
+                    <div class="student-document-item is-missing">
+                        <span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span>
+                        <span class="student-document-name">10th marksheet</span>
+                        <span class="student-document-missing">Not uploaded</span>
+                    </div>
+                {% endif %}
+                {% if documents.marksheet_12 %}
+                    <div class="student-document-item has-file">
+                        <span class="student-document-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                        <span class="student-document-name">12th marksheet</span>
+                        <a href="{{ documents.marksheet_12.url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View file</a>
+                    </div>
+                {% else %}
+                    <div class="student-document-item is-missing">
+                        <span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span>
+                        <span class="student-document-name">12th marksheet</span>
+                        <span class="student-document-missing">Not uploaded</span>
+                    </div>
+                {% endif %}
+                {% if documents.aadhaar %}
+                    <div class="student-document-item has-file">
+                        <span class="student-document-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Aadhaar</span>
+                        <a href="{{ documents.aadhaar.url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View file</a>
+                    </div>
+                {% else %}
+                    <div class="student-document-item is-missing">
+                        <span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Aadhaar</span>
+                        <span class="student-document-missing">Not uploaded</span>
+                    </div>
+                {% endif %}
+                {% if documents.migration_certificate %}
+                    <div class="student-document-item has-file">
+                        <span class="student-document-icon"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Migration certificate</span>
+                        <a href="{{ documents.migration_certificate.url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View file</a>
+                    </div>
+                {% else %}
+                    <div class="student-document-item is-missing">
+                        <span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Migration certificate</span>
+                        <span class="student-document-missing">Not uploaded</span>
+                    </div>
+                {% endif %}
+                {% if documents.certificate %}
+                    <div class="student-document-item has-file">
+                        <span class="student-document-icon"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Other certificate</span>
+                        <a href="{{ documents.certificate.url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View file</a>
+                    </div>
+                {% else %}
+                    <div class="student-document-item is-missing">
+                        <span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span>
+                        <span class="student-document-name">Other certificate</span>
+                        <span class="student-document-missing">Not uploaded</span>
+                    </div>
+                {% endif %}
+                <div class="student-document-meta">
+                    <span class="student-document-uploaded">Last uploaded {{ documents.uploaded_at|date:"d M Y, g:i A" }}</span>
+                    <span class="student-document-verification {% if documents.verified %}is-verified{% else %}is-unverified{% endif %}">
+                        {% if documents.verified %}Verified{% else %}Not verified{% endif %}
+                    </span>
+                </div>
+            {% else %}
+                <p class="student-document-empty">No document record yet. Use Edit Student to upload documents.</p>
+                <div class="student-document-item is-missing"><span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span><span class="student-document-name">10th marksheet</span><span class="student-document-missing">Not uploaded</span></div>
+                <div class="student-document-item is-missing"><span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span><span class="student-document-name">12th marksheet</span><span class="student-document-missing">Not uploaded</span></div>
+                <div class="student-document-item is-missing"><span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span><span class="student-document-name">Aadhaar</span><span class="student-document-missing">Not uploaded</span></div>
+                <div class="student-document-item is-missing"><span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span><span class="student-document-name">Migration certificate</span><span class="student-document-missing">Not uploaded</span></div>
+                <div class="student-document-item is-missing"><span class="student-document-icon"><i class="fa-regular fa-file" aria-hidden="true"></i></span><span class="student-document-name">Other certificate</span><span class="student-document-missing">Not uploaded</span></div>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- Campus Information -->
+    <section class="student-detail-card">
+
+        <div class="student-section-header">
+            <div>
+                <h2>Campus</h2>
+                <p>Student's assigned campus.</p>
+            </div>
+        </div>
+
+        <div class="student-detail-grid">
+
+            <div class="student-detail-field">
+                <span>Campus Name</span>
+                <strong>{{ student.campus.campus_name|default:"—" }}</strong>
+            </div>
+
+            <div class="student-detail-field">
+                <span>Campus Code</span>
+                <strong>{{ student.campus.campus_code|default:"—" }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

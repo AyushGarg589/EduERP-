@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d43">
+    <link rel="icon" href="{% static 'favicon.ico' %}?v=2" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/eduerp-favicon.svg' %}?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/public/login_page.css' %}?v=4">
+    <title>Sign in | EduERP</title>
+</head>
+<body>
+    <main class="login-layout">
+        <section class="welcome-panel" aria-label="About EduERP">
+            <a class="brand" href="{% url 'public:home' %}" aria-label="EduERP home">
+                <span class="brand-icon" aria-hidden="true">E</span>
+                <span>Edu<span class="brand-accent">ERP</span></span>
+            </a>
+
+            <div class="welcome-copy">
+                <span class="eyebrow"><span></span> YOUR CAMPUS, CONNECTED</span>
+                <h1>Make room for<br>what matters.</h1>
+                <p>One clear place to manage your learning, your campus, and everything in between.</p>
+            </div>
+
+            <img class="welcome-illustration" src="{% static 'images/login-campus.svg' %}"
+                 alt="A college portal protected for secure student access" width="500" height="280" loading="lazy" decoding="async">
+
+            <div class="panel-footer">
+                <span class="footer-mark" aria-hidden="true">✳</span>
+                <span>Built for better learning days.</span>
+            </div>
+            <span class="decor decor-one" aria-hidden="true"></span>
+            <span class="decor decor-two" aria-hidden="true"></span>
+        </section>
+
+        <section class="form-panel" aria-labelledby="login-title">
+            <div class="form-wrap">
+                <a class="mobile-brand" href="{% url 'public:home' %}">Edu<span>ERP</span></a>
+                <span class="welcome-label">WELCOME BACK</span>
+                <h2 id="login-title">Sign in to EduERP</h2>
+                <p class="form-intro">Enter your details to access your account.</p>
+
+                {% if messages %}
+                    <div class="form-errors" role="status">
+                        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if form.errors %}
+                    <div class="form-errors" role="alert" aria-live="polite">
+                        <span class="error-icon" aria-hidden="true">!</span>
+                        <div>
+                            {% for field in form %}
+                                {% for error in field.errors %}<p>{{ error }}</p>{% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <form method="post" class="login-form">
+                    {% csrf_token %}
+                    <div class="field-group">
+                        <label for="username">Username or email</label>
+                        <input id="username" name="username" type="text" autocomplete="username"
+                               value="{{ form.data.username|default:'' }}" placeholder="Enter your username or email" required autofocus>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password"
+                               placeholder="Enter your password" required>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        <span>Sign in</span><span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="register-prompt">Faculty accounts are created through an invite from your institute.</p>
+                <a class="back-link" href="{% url 'public:home' %}"><span aria-hidden="true">←</span> Back to home</a>
+            </div>
+            <p class="copyright">© 2026 EduERP. All rights reserved.</p>
+        </section>
+    </main>
+</body>
+</html>

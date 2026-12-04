@@ -1,0 +1,28 @@
+:root {
+    color-scheme: light;
+    font-family: 'DM Sans', sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { min-width: 320px; background: var(--college-canvas, #f3f6f5); }
+body { min-width: 320px; margin: 0; padding-top: 76px; overflow-x: clip; background: var(--college-canvas, #f3f6f5); color: var(--college-ink, #18313e); font-family: 'DM Sans', sans-serif; }
+img { max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
