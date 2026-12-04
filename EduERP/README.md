@@ -49,3 +49,26 @@ to the public internet.
   contain sensitive identity and academic information.
 
 Do not reuse the development `.env` or its secret key in production.
+
+## Publish a live demo on Render
+
+1. Push the project to GitHub, including the Dockerfile and deployment changes.
+   Never push `.env`; provide production values in the Render dashboard.
+2. Create a Render Web Service from the repository, select Docker, and set the
+   root directory to `EduERP` (the Django project is nested in the repository).
+3. Create a managed PostgreSQL database and configure `DB_ENGINE`,
+   `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, and
+   `DB_SSLMODE=require` from its connection details.
+4. Configure `DJANGO_SECRET_KEY` with a newly generated value,
+   `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS` with the Render hostname, and
+   `DJANGO_CSRF_TRUSTED_ORIGINS` with its `https://` origin. Keep
+   `DJANGO_SECURE_SSL_REDIRECT=True` and `DJANGO_COOKIE_SECURE=True`.
+5. Run `python manage.py migrate --noinput` as a pre-deploy/one-off command.
+   The Docker image collects static files during its build and Gunicorn binds
+   to the port supplied by the host.
+6. If the demo needs uploaded profiles or documents to survive redeploys,
+   attach persistent storage at `/app/media` and verify the app user can write
+   there. Configure SMTP separately if invite emails need to be delivered.
+
+The local Docker daemon is not required for a host that builds the image from
+GitHub; the host builds the Dockerfile remotely.
