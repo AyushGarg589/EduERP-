@@ -1,6 +1,7 @@
 Django==5.2.18
 djangorestframework==3.18.3
 djangorestframework-simplejwt==5.5.1
-django-phonenumber-field[phonenumbers]   
+django-phonenumber-field[phonenumbers]
 Pillow
-requests 
+requests
+gunicorn==23.0.0
