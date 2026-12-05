@@ -5,6 +5,6 @@ django-phonenumber-field[phonenumbers]
 Pillow
 requests
 gunicorn==23.0.0
-psycopg[binary]==3.2.9
+psycopg[binary]==3.2.10
 python-dotenv==1.1.1
 whitenoise==6.9.0
